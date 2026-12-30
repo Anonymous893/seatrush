@@ -1,0 +1,132 @@
+# Throwaway single-node dependencies for kind or minikube. Data is lost when a pod restarts.
+# A real cluster would use managed Postgres, Redis and Kafka, as infra/terraform does.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: postgres }
+spec:
+  selector: { matchLabels: { app: postgres } }
+  template:
+    metadata: { labels: { app: postgres } }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          args: [-c, max_connections=200]
+          env:
+            - { name: POSTGRES_USER, valueFrom: { secretKeyRef: { name: seatrush-secrets, key: DB_USER } } }
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: seatrush-secrets, key: DB_PASSWORD } } }
+          ports: [{ containerPort: 5432 }]
+          readinessProbe:
+            exec: { command: [sh, -c, 'psql -h localhost -U "$POSTGRES_USER" -d notifications -c "select 1"'] }
+          volumeMounts: [{ name: init, mountPath: /docker-entrypoint-initdb.d }]
+      volumes: [{ name: init, configMap: { name: postgres-init } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: postgres }
+spec: { selector: { app: postgres }, ports: [{ port: 5432 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: redis }
+spec:
+  selector: { matchLabels: { app: redis } }
+  template:
+    metadata: { labels: { app: redis } }
+    spec:
+      containers: [{ name: redis, image: redis:7-alpine, ports: [{ containerPort: 6379 }] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: redis }
+spec: { selector: { app: redis }, ports: [{ port: 6379 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: kafka }
+spec:
+  selector: { matchLabels: { app: kafka } }
+  template:
+    metadata: { labels: { app: kafka } }
+    spec:
+      # Kubernetes would otherwise inject KAFKA_PORT and friends, which the image reads as broker settings.
+      enableServiceLinks: false
+      containers:
+        - name: kafka
+          image: apache/kafka:3.9.1
+          env:
+            - { name: KAFKA_NODE_ID, value: "1" }
+            - { name: KAFKA_PROCESS_ROLES, value: "broker,controller" }
+            - { name: KAFKA_CONTROLLER_QUORUM_VOTERS, value: "1@localhost:9093" }
+            - { name: KAFKA_CONTROLLER_LISTENER_NAMES, value: CONTROLLER }
+            - { name: KAFKA_LISTENERS, value: "PLAINTEXT://:9092,CONTROLLER://:9093" }
+            - { name: KAFKA_ADVERTISED_LISTENERS, value: "PLAINTEXT://kafka:9092" }
+            - { name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP, value: "PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT" }
+            - { name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR, value: "1" }
+          ports: [{ containerPort: 9092 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: kafka }
+spec: { selector: { app: kafka }, ports: [{ port: 9092 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: keycloak }
+spec:
+  selector: { matchLabels: { app: keycloak } }
+  template:
+    metadata: { labels: { app: keycloak } }
+    spec:
+      containers:
+        - name: keycloak
+          image: keycloak/keycloak:26.8.4
+          args: [start-dev, --import-realm]
+          env:
+            - { name: KC_BOOTSTRAP_ADMIN_USERNAME, value: admin }
+            - { name: KC_BOOTSTRAP_ADMIN_PASSWORD, value: admin }
+            - { name: KC_HOSTNAME, value: "http://localhost:8180" }
+            - { name: KC_HOSTNAME_BACKCHANNEL_DYNAMIC, value: "true" }
+          ports: [{ containerPort: 8080 }]
+          volumeMounts: [{ name: realm, mountPath: /opt/keycloak/data/import }]
+      volumes: [{ name: realm, configMap: { name: keycloak-realm } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: keycloak }
+spec: { selector: { app: keycloak }, ports: [{ port: 8080 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: localstack }
+spec:
+  selector: { matchLabels: { app: localstack } }
+  template:
+    metadata: { labels: { app: localstack } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: localstack
+          image: localstack/localstack:4.14.0
+          env: [{ name: SERVICES, value: s3 }]
+          ports: [{ containerPort: 4566 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: localstack }
+spec: { selector: { app: localstack }, ports: [{ port: 4566 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: mailpit }
+spec:
+  selector: { matchLabels: { app: mailpit } }
+  template:
+    metadata: { labels: { app: mailpit } }
+    spec:
+      containers: [{ name: mailpit, image: axllent/mailpit:v1.35.1, ports: [{ containerPort: 1025 }, { containerPort: 8025 }] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: mailpit }
+spec: { selector: { app: mailpit }, ports: [{ name: smtp, port: 1025 }, { name: web, port: 8025 }] }

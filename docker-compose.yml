@@ -1,0 +1,209 @@
+name: seatrush
+
+x-service: &service
+  restart: unless-stopped
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    kafka: { condition: service_healthy }
+
+x-env: &env
+  DB_HOST: postgres
+  REDIS_HOST: redis
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  # Browsers get tokens from localhost, so that is the issuer. Services fetch the keys over the internal network.
+  OIDC_ISSUER: http://localhost:8180/realms/seatrush
+  OIDC_JWKS: http://keycloak:8080/realms/seatrush/protocol/openid-connect/certs
+  WEB_BASE_URL: http://localhost:3000
+
+x-healthcheck: &healthcheck
+  interval: 5s
+  timeout: 5s
+  retries: 60
+
+services:
+  web:
+    build: ./frontend
+    image: seatrush/web
+    restart: unless-stopped
+    environment:
+      GATEWAY_URL: http://gateway:8080
+    ports: ["3000:80"]
+    # The site opens only once everything behind it can answer.
+    depends_on:
+      gateway: { condition: service_healthy }
+      event-service: { condition: service_healthy }
+      booking-service: { condition: service_healthy }
+      payment-service: { condition: service_healthy }
+      keycloak: { condition: service_healthy }
+
+  gateway:
+    <<: *service
+    build: { context: ./services, args: { SERVICE: gateway } }
+    image: seatrush/gateway
+    environment:
+      <<: *env
+      EVENT_SERVICE_URL: http://event-service:8081
+      BOOKING_SERVICE_URL: http://booking-service:8082
+      PAYMENT_SERVICE_URL: http://payment-service:8083
+      RATE_LIMIT_PER_SECOND: ${RATE_LIMIT_PER_SECOND:-50}
+      RATE_LIMIT_BURST: ${RATE_LIMIT_BURST:-100}
+    ports: ["8080:8080"]
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, wget, -qO-, "http://localhost:8080/actuator/health/readiness"]
+
+  event-service:
+    <<: *service
+    build: { context: ./services, args: { SERVICE: event-service } }
+    image: seatrush/event-service
+    environment:
+      <<: *env
+      SPRING_PROFILES_ACTIVE: demo
+      S3_ENDPOINT: http://localstack:4566
+    ports: ["8081:8081"]
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, wget, -qO-, "http://localhost:8081/actuator/health/readiness"]
+
+  booking-service:
+    <<: *service
+    build: { context: ./services, args: { SERVICE: booking-service } }
+    image: seatrush/booking-service
+    environment:
+      <<: *env
+      SPRING_PROFILES_ACTIVE: demo
+      HOLD_DURATION: ${HOLD_DURATION:-8m}
+      REDIS_LOCK_ENABLED: ${REDIS_LOCK_ENABLED:-true}
+    ports: ["8082:8082"]
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, wget, -qO-, "http://localhost:8082/actuator/health/readiness"]
+
+  payment-service:
+    <<: *service
+    build: { context: ./services, args: { SERVICE: payment-service } }
+    image: seatrush/payment-service
+    environment:
+      <<: *env
+      BOOKING_SERVICE_URL: http://booking-service:8082
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    ports: ["8083:8083"]
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, wget, -qO-, "http://localhost:8083/actuator/health/readiness"]
+
+  notification-service:
+    <<: *service
+    build: { context: ./services, args: { SERVICE: notification-service } }
+    image: seatrush/notification-service
+    environment:
+      <<: *env
+      SMTP_HOST: mailpit
+    ports: ["8084:8084"]
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, wget, -qO-, "http://localhost:8084/actuator/health/readiness"]
+
+  postgres:
+    image: postgres:17-alpine
+    command: postgres -c max_connections=200
+    environment:
+      POSTGRES_USER: seatrush
+      POSTGRES_PASSWORD: seatrush
+    volumes:
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, psql, -h, localhost, -U, seatrush, -d, notifications, -c, select 1]
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, redis-cli, ping]
+
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # 9092 is for containers and 9094 is for services you run on your own machine.
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,HOST://:9094
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    ports: ["9094:9094"]
+    healthcheck:
+      <<: *healthcheck
+      timeout: 10s
+      test: [CMD-SHELL, "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null"]
+
+  keycloak:
+    image: keycloak/keycloak:26.8.4
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./infra/keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+    ports: ["8180:8080"]
+    healthcheck:
+      <<: *healthcheck
+      # The image has no curl or wget, so bash speaks HTTP itself.
+      test: [CMD, bash, -c, "exec 3<>/dev/tcp/localhost/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+
+  localstack:
+    image: localstack/localstack:4.14.0
+    environment:
+      SERVICES: s3
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, curl, -fs, http://localhost:4566/_localstack/health]
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports: ["8025:8025"]
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/seatrush.json
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3001:3000"]
+
+  # Run with: docker compose run --rm k6
+  k6:
+    image: grafana/k6:2.4.0
+    profiles: [loadtest]
+    command: run /scripts/seat-rush.js
+    environment:
+      BASE_URL: http://gateway:8080
+      TOKEN_URL: http://keycloak:8080/realms/seatrush/protocol/openid-connect/token
+      VUS: ${VUS:-1000}
+    volumes:
+      - ./loadtest:/scripts:ro
+
+volumes:
+  postgres-data:

@@ -1,0 +1,21 @@
+# kubectl kustomize --load-restrictor LoadRestrictionsNone infra/k8s/local | kubectl apply -f -
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: seatrush
+resources: [namespace.yaml, ../base, dependencies.yaml]
+generatorOptions: { disableNameSuffixHash: true }
+configMapGenerator:
+  - name: postgres-init
+    files: [../../postgres/init.sql]
+  - name: keycloak-realm
+    files: [../../keycloak/realm.json]
+  - name: seatrush-config
+    behavior: merge
+    literals:
+      - SPRING_PROFILES_ACTIVE=demo
+      - S3_ENDPOINT=http://localstack:4566
+      - SMTP_HOST=mailpit
+secretGenerator:
+  # Local development values only.
+  - name: seatrush-secrets
+    literals: [DB_USER=seatrush, DB_PASSWORD=seatrush]

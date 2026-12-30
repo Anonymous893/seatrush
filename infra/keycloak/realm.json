@@ -1,0 +1,1917 @@
+{
+  "realm": "seatrush",
+  "enabled": true,
+  "displayName": "SeatRush",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "resetPasswordAllowed": false,
+  "sslRequired": "none",
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      {
+        "name": "attendee",
+        "description": "Buys tickets"
+      },
+      {
+        "name": "organizer",
+        "description": "Sells tickets"
+      },
+      {
+        "name": "admin",
+        "description": "Manages everything"
+      }
+    ]
+  },
+  "defaultRoles": [
+    "attendee"
+  ],
+  "clients": [
+    {
+      "clientId": "seatrush-web",
+      "name": "SeatRush website",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3000/*##http://localhost:5173/*"
+      }
+    },
+    {
+      "clientId": "seatrush-loadtest",
+      "name": "k6 and scripts (local only)",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "alice@seatrush.test",
+      "firstName": "Alice",
+      "lastName": "Attendee",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "olivia",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "olivia@seatrush.test",
+      "firstName": "Olivia",
+      "lastName": "Organizer",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee",
+        "organizer"
+      ],
+      "id": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "admin@seatrush.test",
+      "firstName": "Ada",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee",
+        "organizer",
+        "admin"
+      ]
+    },
+    {
+      "username": "buyer1",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer1@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "1",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer2",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer2@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "2",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer3",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer3@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "3",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer4",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer4@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "4",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer5",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer5@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "5",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer6",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer6@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "6",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer7",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer7@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "7",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer8",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer8@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "8",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer9",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer9@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "9",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer10",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer10@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "10",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer11",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer11@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "11",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer12",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer12@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "12",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer13",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer13@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "13",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer14",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer14@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "14",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer15",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer15@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "15",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer16",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer16@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "16",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer17",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer17@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "17",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer18",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer18@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "18",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer19",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer19@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "19",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer20",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer20@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "20",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer21",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer21@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "21",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer22",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer22@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "22",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer23",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer23@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "23",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer24",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer24@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "24",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer25",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer25@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "25",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer26",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer26@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "26",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer27",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer27@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "27",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer28",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer28@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "28",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer29",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer29@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "29",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer30",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer30@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "30",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer31",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer31@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "31",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer32",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer32@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "32",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer33",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer33@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "33",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer34",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer34@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "34",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer35",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer35@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "35",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer36",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer36@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "36",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer37",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer37@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "37",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer38",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer38@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "38",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer39",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer39@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "39",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer40",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer40@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "40",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer41",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer41@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "41",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer42",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer42@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "42",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer43",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer43@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "43",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer44",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer44@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "44",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer45",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer45@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "45",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer46",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer46@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "46",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer47",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer47@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "47",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer48",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer48@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "48",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer49",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer49@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "49",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer50",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer50@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "50",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer51",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer51@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "51",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer52",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer52@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "52",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer53",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer53@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "53",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer54",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer54@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "54",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer55",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer55@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "55",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer56",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer56@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "56",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer57",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer57@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "57",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer58",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer58@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "58",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer59",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer59@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "59",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer60",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer60@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "60",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer61",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer61@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "61",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer62",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer62@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "62",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer63",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer63@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "63",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer64",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer64@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "64",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer65",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer65@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "65",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer66",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer66@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "66",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer67",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer67@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "67",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer68",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer68@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "68",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer69",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer69@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "69",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer70",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer70@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "70",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer71",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer71@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "71",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer72",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer72@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "72",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer73",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer73@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "73",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer74",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer74@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "74",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer75",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer75@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "75",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer76",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer76@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "76",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer77",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer77@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "77",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer78",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer78@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "78",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer79",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer79@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "79",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer80",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer80@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "80",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer81",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer81@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "81",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer82",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer82@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "82",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer83",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer83@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "83",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer84",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer84@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "84",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer85",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer85@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "85",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer86",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer86@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "86",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer87",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer87@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "87",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer88",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer88@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "88",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer89",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer89@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "89",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer90",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer90@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "90",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer91",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer91@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "91",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer92",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer92@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "92",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer93",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer93@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "93",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer94",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer94@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "94",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer95",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer95@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "95",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer96",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer96@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "96",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer97",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer97@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "97",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer98",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer98@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "98",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer99",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer99@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "99",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    },
+    {
+      "username": "buyer100",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "buyer100@seatrush.test",
+      "firstName": "Buyer",
+      "lastName": "100",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "attendee"
+      ]
+    }
+  ]
+}

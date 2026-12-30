@@ -1,0 +1,15 @@
+target/
+node_modules/
+dist/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.env
+.terraform/
+*.tfstate*
+*.tfplan
+playwright-report/
+test-results/
+coverage/
+*.tsbuildinfo

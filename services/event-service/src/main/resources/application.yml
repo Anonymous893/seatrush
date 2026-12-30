@@ -1,0 +1,17 @@
+spring:
+  application.name: event-service
+  config.import: classpath:application-shared.yml
+  cache:
+    type: redis
+    redis.time-to-live: 5m
+  servlet.multipart.max-file-size: 5MB
+server.port: 8081
+seatrush:
+  security.public:
+    get: [/api/events, /api/events/*, /api/events/*/image, /api/venues]
+  storage:
+    bucket: ${S3_BUCKET:seatrush-images}
+    region: ${AWS_REGION:us-east-1}
+    # Set for LocalStack. Leave empty to use real S3 and the default AWS credential chain.
+    endpoint: ${S3_ENDPOINT:}
+DB_NAME: ${EVENT_DB:events}

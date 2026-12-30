@@ -1,0 +1,14 @@
+spring:
+  application.name: notification-service
+  config.import: classpath:application-shared.yml
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties.mail.smtp:
+      auth: ${SMTP_AUTH:false}
+      starttls.enable: ${SMTP_AUTH:false}
+server.port: 8084
+seatrush.mail.from: ${MAIL_FROM:tickets@seatrush.test}
+DB_NAME: ${NOTIFICATION_DB:notifications}

@@ -1,0 +1,13 @@
+spring:
+  application.name: booking-service
+  config.import: classpath:application-shared.yml
+server.port: 8082
+seatrush:
+  security.public:
+    get: [/api/seat-maps/**, /ws]
+  holds:
+    duration: ${HOLD_DURATION:8m}
+    max-seats: 8
+    # Turn off to prove that Postgres alone still prevents double booking.
+    redis-lock-enabled: ${REDIS_LOCK_ENABLED:true}
+DB_NAME: ${BOOKING_DB:bookings}

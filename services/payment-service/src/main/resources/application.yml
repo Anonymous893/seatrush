@@ -1,0 +1,18 @@
+spring:
+  application.name: payment-service
+  config.import: classpath:application-shared.yml
+  http.clients:
+    connect-timeout: 2s
+    read-timeout: 5s
+server.port: 8083
+seatrush:
+  security.public:
+    get: [/api/payments/config]
+    post: [/api/payments/webhooks/stripe]
+  booking-service-url: ${BOOKING_SERVICE_URL:http://localhost:8082}
+  payments:
+    # Without a key the service uses the built-in simulated provider.
+    stripe-secret-key: ${STRIPE_SECRET_KEY:}
+    stripe-webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+    return-url: ${WEB_BASE_URL:http://localhost:3000}
+DB_NAME: ${PAYMENT_DB:payments}
