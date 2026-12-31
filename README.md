@@ -16,7 +16,7 @@ Pick seats on a live map, pay, and get QR tickets by email. Organizers create ev
 
 ## Run it
 
-You need Docker with about 8 GB of memory. Nothing else, and no accounts or keys.
+You need Docker with about 8 GB of memory. No keys are needed to run. 
 
 ```bash
 docker compose up --build
